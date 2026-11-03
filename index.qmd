@@ -3,17 +3,40 @@ title: "About Me"
 about:
   id: me
   template: broadside
-  image: img/profile.png
+  image: img/HPIM1465.JPG
 ---
 
 :::{#me}
+Hi! My Name is Tara Mansfield, I'm a current Master's student at the University of New Hampshire studying nesting behavior and requirements of Saltmarsh sparrows (Ammospiza caudacuta) in the Gulf of Maine.
 
 ## Goals
+- Complete a masters degree.
+- Get 8 hours of sleep.
+- Have fun and enjoy learning!
 
 ## Education
+University of Delaware, College of Agriculture and Natural Resources Class of 2025
+ - B.S. Wildlife Ecology and Conservation
+  - Majors: Wildlife Ecology and Conservation & Insect Ecology and Conservation
+  
+University of New Hampshire, College of Life Sciences and Agriculture Class of 2028
+ - M.S. Wildlife Conservation Biology
+  - Program: Natural Resources and the Environment
+  - PI: Dr. Adrienne Kovach
 
 ## Experience
-
+- Significant field experience in a wide range of ecological niches in the Northeastern United States:
+ - Tick sampling
+ - Remote monitoring 
+  - Audio recording units
+  - Trail cameras
+ - Avian monitoring
+  - Point counts
+  - Mist-netting
+  - Banding
+ - Small mammal monitoring
+ - Proficiency in ArcGIS and QGIS
+ - Proficiency in RStudio
 :::
 
 Thanks for checking out my web site!
