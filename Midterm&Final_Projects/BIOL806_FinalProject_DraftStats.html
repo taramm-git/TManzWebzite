@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tara Mansfield">
+
+<title>Examining How Nest Success &amp; Available Vegetation at Chapman’s Landing Have Changed Over the Last 15 Years</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/clipboard/clipboard.min.js"></script>
+<script src="BIOL806_FinalProject_DraftStats_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="BIOL806_FinalProject_DraftStats_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="BIOL806_FinalProject_DraftStats_files/libs/quarto-html/popper.min.js"></script>
+<script src="BIOL806_FinalProject_DraftStats_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="BIOL806_FinalProject_DraftStats_files/libs/quarto-html/anchor.min.js"></script>
+<link href="BIOL806_FinalProject_DraftStats_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="BIOL806_FinalProject_DraftStats_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="BIOL806_FinalProject_DraftStats_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="BIOL806_FinalProject_DraftStats_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="BIOL806_FinalProject_DraftStats_files/libs/bootstrap/bootstrap-e45c57a62636308184b427050c88f170.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="BIOL806_FinalProject_DraftStats_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+
+<link href="BIOL806_FinalProject_DraftStats_files/libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/leaflet-1.3.1/leaflet.js"></script>
+
+<link href="BIOL806_FinalProject_DraftStats_files/libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/proj4-2.6.2/proj4.min.js"></script>
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+
+<link href="BIOL806_FinalProject_DraftStats_files/libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/leaflet-binding-2.2.3/leaflet.js"></script>
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+
+<script src="BIOL806_FinalProject_DraftStats_files/libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+
+<style>
+  body {
+    line-height: 1.5;
+  }
+</style>
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Examining How Nest Success &amp; Available Vegetation at Chapman’s Landing Have Changed Over the Last 15 Years</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Tara Mansfield </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level3">
+<h3 class="anchored" data-anchor-id="introduction"><strong><em>Introduction</em></strong></h3>
+<section id="saltmarshes" class="level4">
+<h4 class="anchored" data-anchor-id="saltmarshes"><em>Saltmarshes</em></h4>
+<p>Saltmarshes are unique, tidal wetlands that act as important ecotones between marine and terrestrial landscapes (<span class="citation" data-cites="mitsch2000">Mitsch and Gosselink (<a href="#ref-mitsch2000" role="doc-biblioref">2000</a>)</span>). They are some of the most productive ecosystems in the world, hosting a myriad of flora and fauna adapted to their dynamic nature (<span class="citation" data-cites="greenberg2006">Greenberg et al. (<a href="#ref-greenberg2006" role="doc-biblioref">2006</a>)</span>; <span class="citation" data-cites="barbier2011">Barbier et al. (<a href="#ref-barbier2011" role="doc-biblioref">2011</a>)</span>). Saltmarshes provide valuable and essential ecosystem services such as coastline protection, carbon storage, and water filtration, as well as providing habitat for unique communities of plants and wildlife (<span class="citation" data-cites="barbier2011">Barbier et al. (<a href="#ref-barbier2011" role="doc-biblioref">2011</a>)</span>; <span class="citation" data-cites="mitsch2000">Mitsch and Gosselink (<a href="#ref-mitsch2000" role="doc-biblioref">2000</a>)</span>). The importance of these services has grown exponentially over the past two decades as marsh disappearance has reached alarming rates due to sea level rise, subsidence, and human encroachment preventing marshes from migrating landward (<span class="citation" data-cites="fant2022">Fant et al. (<a href="#ref-fant2022" role="doc-biblioref">2022</a>)</span>; <span class="citation" data-cites="barbier2011">Barbier et al. (<a href="#ref-barbier2011" role="doc-biblioref">2011</a>)</span>) The United States, home to roughly one-third of the world’s saltmarshes, has lost over fifty percent of its tidal marshes in the past century alone, leaving coastal communities and wildlife specialized to these ecosystems at increased risk (<span class="citation" data-cites="barbier2013">Barbier et al. (<a href="#ref-barbier2013" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="fant2022">Fant et al. (<a href="#ref-fant2022" role="doc-biblioref">2022</a>)</span>).</p>
+</section>
+<section id="saltmarsh-sparrows" class="level4">
+<h4 class="anchored" data-anchor-id="saltmarsh-sparrows"><em>Saltmarsh Sparrows</em></h4>
+<p>Few vertebrates have been able to successfully adapt to the harsh environment of saltmarshes (<span class="citation" data-cites="greenberg2006">Greenberg et al. (<a href="#ref-greenberg2006" role="doc-biblioref">2006</a>)</span>). There are currently twenty two bird species adapted to live in these dynamic conditions; those with the highest degree of specialization are declining at a disproportionate rate across the Northeastern United States (<span class="citation" data-cites="correll2016">Correll et al. (<a href="#ref-correll2016" role="doc-biblioref">2016</a>)</span>; <span class="citation" data-cites="klingbeil2021">Klingbeil et al. (<a href="#ref-klingbeil2021" role="doc-biblioref">2021</a>)</span>).</p>
+<p>Saltmarsh sparrows (<em>Ammospiza caudacuta</em>) are ground-nesting, saltmarsh obligate passerines extremely vulnerable to habitat degradation and sea-level rise (<span class="citation" data-cites="greenlaw2020">Greenlaw et al. (<a href="#ref-greenlaw2020" role="doc-biblioref">2020</a>)</span>). They are habitat specialists that only live in the tidal saltmarshes of the Eastern Coast of the United States; breeding from southern Maine to Virginia, and wintering from the southern portion of the breeding range south to the Florida Gulf (<span class="citation" data-cites="shriver2010">Shriver et al. (<a href="#ref-shriver2010" role="doc-biblioref">2010</a>)</span>). The main cause for saltmarsh sparrow (SALS) nest failure in New England saltmarshes is flooding (<span class="citation" data-cites="ruskin2017">Ruskin et al. (<a href="#ref-ruskin2017" role="doc-biblioref">2017</a>)</span>). Understanding the factors that influence sparrow nesting behavior and nest site selection are imperative to creating and implementing effective management plans to encourage nesting and nest success in this rapidly declining species.</p>
+</section>
+<section id="nesting-behavior-requirements" class="level4">
+<h4 class="anchored" data-anchor-id="nesting-behavior-requirements"><em>Nesting Behavior &amp; Requirements</em></h4>
+<p>The relationship between avian nest survival and habitat selection has important implications for species distributions and for conservation planning (<span class="citation" data-cites="jones2001a">Jones (<a href="#ref-jones2001a" role="doc-biblioref">2001</a>)</span>). Though nesting preferences change based on locale and region, saltmarsh sparrows have displayed preferences when selecting nesting sites (<span class="citation" data-cites="gjerdrum2005">Gjerdrum et al. (<a href="#ref-gjerdrum2005" role="doc-biblioref">2005</a>)</span>). The primary cause for SALS nest failure is flooding (<span class="citation" data-cites="ruskin2017">Ruskin et al. (<a href="#ref-ruskin2017" role="doc-biblioref">2017</a>)</span>); nest sites are chosen primarily to minimize chances of flooding and maximize potential for reproductive success (<span class="citation" data-cites="gjerdrum2005">Gjerdrum et al. (<a href="#ref-gjerdrum2005" role="doc-biblioref">2005</a>)</span>).&nbsp;Because sites are chosen to avoid flooding events, vegetation height and density are the primary factors that drive nest location selection (<span class="citation" data-cites="gjerdrum2005">Gjerdrum et al. (<a href="#ref-gjerdrum2005" role="doc-biblioref">2005</a>)</span>). While saltmarsh sparrows nest in a number of marsh grass species including <em>Juncus gerardii</em>, <em>Spartina alterniflora</em>, and <em>S. patens</em> (<span class="citation" data-cites="gregoryshriver2004">Gregory Shriver et al. (<a href="#ref-gregoryshriver2004" role="doc-biblioref">2004</a>)</span>) they show varying or negligible preference for one or the other across sites (<span class="citation" data-cites="gjerdrum2005">Gjerdrum et al. (<a href="#ref-gjerdrum2005" role="doc-biblioref">2005</a>)</span>).&nbsp;</p>
+</section>
+</section>
+<section id="research-objective-questions" class="level3">
+<h3 class="anchored" data-anchor-id="research-objective-questions"><strong><em>Research Objective &amp; Questions</em></strong></h3>
+<p>The primary objective of this study is to examine how nest success has changed over time at Chapman’s Landing, a highly productive SALS breeding site that has been declining in recent years.</p>
+<p>In order to answer this objective three main questions must be answered:</p>
+<ol type="1">
+<li><p>How has vegetation at Chapman’s Landing changed over time?</p></li>
+<li><p>How has nest success rates changed over time?</p></li>
+<li><p>What factors impact nest success and presence the most?</p></li>
+</ol>
+</section>
+<section id="methods" class="level3">
+<h3 class="anchored" data-anchor-id="methods"><strong><em>Methods</em></strong></h3>
+<section id="study-area-data-source" class="level4">
+<h4 class="anchored" data-anchor-id="study-area-data-source"><em>Study Area &amp; Data Source</em></h4>
+<p>The study site for this research is Chapman’s Landing Marsh in Stratham, NH. Chapman’s Landing, or CL, is a small (~11 ha), inland bay marsh with high SALS presence and productivity. Intensive demographic monitoring has been conducted at this site since 2011.</p>
+<p>Data for this project was sourced from the Saltmarsh Habitat and Avian Research Program (<a href="https://www.tidalmarshbirds.org/index.php/publicly-availablr-products/products">SHARP</a>), a collaborative network of researchers, governmental agencies, and conservation groups studying tidal marsh birds and their habitat a long the Atlantic coast.</p>
+</section>
+<section id="data-cleaning" class="level4">
+<h4 class="anchored" data-anchor-id="data-cleaning"><em>Data Cleaning</em></h4>
+<p>Raw data was obtained from the SHARP online database and was collected over the course of 11 field seasons (late-May to early-September) from 2011-2026. Data was downloaded as a .csv file and uploaded into RStudio using R 4.3.3 and cleaned of any columns not pertaining to research questions and of any <em>NA</em>s or <em>NOT REC</em>.</p>
+</section>
+<section id="nest-locations-site-visualization" class="level4">
+<h4 class="anchored" data-anchor-id="nest-locations-site-visualization"><em>Nest Locations &amp; Site Visualization</em></h4>
+<p>Nests from all 11 monitoring seasons were visualized in an interactive map using ESRI World Satellite Imagery and the leaflet package in RStudio.</p>
+<p>Prior to 2026, all nest coordinates were recorded using UTM Easting and Northing. These were converted to latitude and longitude using the sf package in RStudio.</p>
+</section>
+<section id="analysis-and-collection-of-vegetation-data" class="level4">
+<h4 class="anchored" data-anchor-id="analysis-and-collection-of-vegetation-data"><em>Analysis and Collection of Vegetation Data</em></h4>
+<p>Percent vegetative composition was calculated for each recorded point at both nests and random locations. The 2011 season was excluded from this section of analysis because vegetative monitoring had not been standardize until 2012.</p>
+<p>Vegetative composition as measured based on percent cover of dominant vegetation at both nests and paired random points within a 1m radius. Percent cover is visually estimated for each vegetation cover type with rare cover types being expressed in an “Other field.</p>
+<p>Because number of nests found, number of random points paired with nests, and amount of data discarded due to <em>N</em>As, percent cover was proportioned for each season and separated by point type. Total percent cover for each season was then visualized using a stacked bar chart.</p>
+<p>Establishing SALS nest site selection through vegetative characteristics was calculated using a manova and by constructing a PCA Biplot.</p>
+<p>Vegetative characteristics incorporated in these tests include: max vegetation height (cm), average vegatation height (cm), and thatch depth (cm). Each of these characteristics are measured a both nests and random points. At each point type, five recordings of max vegetation height, average height, and thatch depth were taken; at the center of each point and at four midpoints of the circles’ 1m radius.</p>
+</section>
+<section id="analysis-collection-of-nest-data" class="level4">
+<h4 class="anchored" data-anchor-id="analysis-collection-of-nest-data"><em>Analysis &amp; Collection of Nest Data</em></h4>
+<p>SALS nests are located through exhaustive searches and monitored every 3-4 days to completion (either fledge or failure). Information such as surrounding vegetation, vegetation used to construct the nest, and nest height (cm) was collected. Ultimate nest fate was assigned for all 515 nests from all 11 seasons from 2011 to 2026 based on success fledging or type of failure.</p>
+<p>Because number of nests found differs each season, percent ultimate nest fate was proportioned for each season. Total percent fate for each season was then visualized using a stacked bar chart.</p>
+<p>Establishing vegetative differences between successful and unsuccessful nests was calculated using a manova and by constructing a PCA Biplot.</p>
+<p>Vegetative characteristics incorporated in these tests include: max vegetation height (cm), thatch depth (cm), distance from lip of nest bowl to ground (cm), and distance from bottom of nest bowl to ground (cm). At each point type, five recordings of max vegetation height and thatch depth were taken; at the center of each point and at four midpoints of the circles’ 1m radius.</p>
+</section>
+</section>
+<section id="results" class="level3">
+<h3 class="anchored" data-anchor-id="results"><strong><em>Results</em></strong></h3>
+<section id="mapping-nests-across-monitoring-seasons" class="level4">
+<h4 class="anchored" data-anchor-id="mapping-nests-across-monitoring-seasons"><em>Mapping Nests Across Monitoring Seasons</em></h4>
+<div class="cell">
+<div id="fig-NESTMAP" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-NESTMAP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-3195b7ff12ccd5a3bba2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3195b7ff12ccd5a3bba2">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldImagery",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[43.04199880584187,43.04042626084352,43.04083733703859,43.04034142969805,43.04065494637835,43.04079655196722,43.04087528051808,43.04035241489281,43.0403341953867,43.03989455297653,43.0405487628425,43.04022398189037,43.04153305774554,43.04195455780901,43.04188791984389,43.0417279612189,43.04138281771175,43.04139697371205,43.04167020663971,43.04110533689106,43.04198431081927,43.04153999427115,43.04087503045853,43.04195882334685,43.04107059510015,43.04026001393196,43.04089284315989,43.04050566383596,43.04155072258742,42.86179200293354,43.0406211750588,43.04049034771713,43.0405023604502,43.04093745424889,43.03993998866079,43.04191265142371,43.04131927364243,43.0418727333753,43.04097634423787,43.04064721744985,43.04129454196872,43.04177791307967,43.04184772066909,43.04084249960976,43.04182497596148,43.04070324949718,43.04017555637875,43.04078758709816,43.04090830387303,43.0406320758275,43.04076150021292,43.04037045835659,43.04054290226077,43.0748400574365,43.03975429184062,43.04042152556872,43.03952008701886,43.04003890585118,43.04166413621943,43.04203913512588,43.04082433202795,43.04094789933999,43.04183178353603,43.04084444160691,43.04030370091805,43.04035720651839,43.04105133720766,43.04138604189588,43.04085161476873,43.04189073326281,43.04166640610751,43.03970764122663,43.04097159583084,43.03991187452993,43.04040236630999,43.04150605792718,43.04053393529847,43.04148663356658,43.03983384675827,43.04018587625043,43.04176795885715,43.04172123111528,43.04016366629,43.04120716028574,43.0414171673719,43.04135300509809,43.04192363932667,43.04070324949718,43.04193393096453,43.03989331293019,43.03981989359411,43.04141675483042,43.0748400574365,43.04098142162463,43.04149115291662,43.04181473812704,43.04085496714747,43.04202230042535,43.04100458264489,43.04086710637182,43.04207890711285,43.03962354608878,43.04025354181196,43.0401100795693,43.04059136509782,43.04076034578986,43.04154461042984,43.04170991589626,43.04082355177373,43.03942253213841,43.04046246716449,43.04079015185813,43.04207595951822,43.0417793735179,43.04033647831189,43.04032644673646,43.03991909931782,43.04031669899852,43.04181329385725,43.04095481195323,43.0421599066006,43.04095524766118,43.04094191184245,43.04061080456902,43.03998455222718,43.04042994803114,43.04163316599492,43.04166512220246,43.04140782963698,43.04187500190442,43.04200265087228,43.03983302127325,43.04088398880962,43.04181535708008,43.04194068230512,43.0395532678245,43.04005758496817,43.04062468276156,43.04049814179257,43.04059215331687,43.04034605786367,43.04049111979651,43.04028524332232,43.04081644577901,43.04131927364243,43.04098201797004,43.04154399164055,43.04214225735664,43.04176810591718,43.04184635224887,43.04201020729286,43.0422320507155,43.04105787852529,43.03985875994535,43.04046453321225,43.04070366240484,43.03967398561011,43.04080385626983,43.04174886905398,43.04068648833429,43.04001403196283,43.04062963075485,43.04174405297864,43.04137835513899,43.04061204686275,43.04152187921346,43.04083110663191,43.04048027105102,43.04069255553183,43.04195620762671,43.03996593235837,43.04070815803552,43.03968592649277,43.04071976170177,43.04075996765549,43.04057464992344,43.04103872446414,43.04176776341908,43.04039972905083,43.04078259722052,43.04084146716125,43.04219852437323,43.04073086866116,43.0408339126469,43.04168213609533,43.0414401906002,43.24553018569633,43.04048811048527,43.0404836184735,43.04074824917024,43.04077528221391,43.04044815437297,43.04226701984619,43.04039394829467,43.04077029365941,43.04014545996937,43.03993441588841,43.04208110028954,43.04076071348776,43.0405624994074,43.04090706469115,43.04077099717031,43.04069531546493,43.04092609720754,43.04169394455106,43.04173167541185,43.04129474815763,43.04075332621241,43.04029778242754,43.04077053869351,43.04080980348819,43.04062158774942,43.04107909602805,43.04086070596144,43.0418345387557,43.04163537433926,43.04080947392703,43.03965722522602,43.04103707288802,43.04055858816734,43.04143049868404,43.04191559429377,43.04165954700277,43.04204476347958,43.04066686992493,43.04081855468742,43.04039010979762,43.04137897382206,43.04206833115009,43.04060507602233,43.04040645809764,43.04075571809426,43.04066686992493,43.04110080040317,43.0412783977266,43.04126919160085,43.04053163136839,43.04019553679187,43.04197523860948,43.04075828136601,43.04101866011241,43.04076079385676,43.0420878309895,43.04176919647299,43.04206248153993,43.03976058742857,43.04003931872824,43.04088200942473,43.04103273710039,43.04194823877533,43.04213751608318,43.04128100553445,43.04130591528524,43.04156302283577,43.0413760865332,43.03979168365719,43.04095783233959,43.04120983083095,43.0420842690097,43.0406025985376,43.04040769678415,43.04064466679306,43.04168675310392,43.0421137432683,43.03999947955734,43.04086095073378,43.04092072660004,43.06964008189742,43.0421710418853,43.04226173013178,43.04046049182075,43.04036038313298,43.04037896006411,43.04125080023572,43.04082615159211,43.04089723861338,43.04116991277435,43.04078510841317,43.0407666954226,43.04235372097295,43.04168213609533,43.04174777027382,43.04174021268912,43.04027677972098,43.04096271650872,43.04139532386325,43.04182546497158,43.0419418454688,43.04195641384801,43.04186902089361,43.04206558618591,43.04128938681856,38.53797264518684,43.04202181365316,43.04213490638288,43.04038338063317,43.04066335801065,43.04137229681105,43.04125854218091,43.04084640022698,43.04166038230931,43.04077017145836,43.04103967216815,43.04031991456613,43.040665427643,43.04054979456979,43.04097324752956,43.04096416214542,43.04084675000593,43.04196562001252,43.04174116530306,43.04228522587805,43.04207314341044,43.04078490184754,43.04157388625439,43.04213799798431,43.04090979217457,43.03892556454191,43.04130016811398,43.04143387088221,43.04175805622648,43.04205788779777,43.04168234245549,43.04135388427705,43.03979206816809,43.04052044388816,43.04028908032927,43.04043485869043,43.04197714967964,43.04188475182886,43.0419638369391,43.04176755731627,43.04058235865953,43.04093633628189,43.04116360621321,43.04098668802469,43.04210824843182,43.04193367825232,43.04209148554429,43.0419222700002,52.0328430274638,43.04045272953109,43.04068322123314,43.03895235827289,43.04129621283629,43.04199241362576,43.04197221835985,43.04188228944466,43.04024714300682,43.04074370683183,43.04048005379341,43.04060631469373,43.04063876224283,43.04177820605291,43.04140404177899,43.04018352414708,43.04052609605179,43.04159003143445,43.0405561852394,43.03868462699372,43.04167677026961,43.04126351638626,43.04080811025211,43.04040752353864,43.03987634645524,43.04013330413611,43.04039403194031,43.04061080456902,43.04201521255676,43.04108454989596,43.04079378298238,43.04133294295335,43.04153408940284,43.04201714494739,43.04202113523044,43.04205163948212,43.04193120521772,43.04225211183985,43.04096808569171,43.04096622722894,43.04136288421704,43.041617855625,43.04185817512694,43.04183323620919,43.04160294679149,43.04105280170067,43.04026638145729,43.04198918734932,43.04187335208082,43.04163507273471,43.04171408819481,43.04204140272703,43.04206928843228,43.04228543201221,43.04004796504213,43.04082470622953,43.04092060805855,43.04103810513296,43.03990948017508,43.03998903475922,43.04057514361003,43.04161550151488,43.04009709778881,43.04089204166418,43.04041746752793,43.04092568414929,43.04011866661121,43.04044898025469,43.04007567688519,43.04100860546859,43.04140569210213,43.04171520639548,43.0387742143063,43.04134694755261,43.04054408633918,43.04172610396269,43.04100491137213,43.0406198044974,43.0407004426233,43.04045327122698,43.04027771623685,43.04138467398633,43.04192838289587,43.04160761003077,43.04036211127075,43.04170934226945,43.0421693924554,43.04075621681071,43.04183652736253,43.04166950115307,43.04032457557947,43.0404862516251,43.0406382175214,43.04092205356415,43.04096705322554,43.04072248807442,43.04041628382939,43.04000880929941,43.04037214257373,43.04140886069092,43.04161220012864,43.04145811723671,43.04195063915473,43.04147007683678,43.04039790477071,43.04104338883084,43.04088696418986,43.03983054469202,43.03975790069975,43.03986445299937,43.04180815749152,43.04145131066267,43.03980744697267,43.03976607389387,43.04031963712929,43.04078234857661,43.04008231134658,43.04055796913076,43.04002586015312,43.04121313006518,43.0418223814239,43.04167103099814,43.04191935574684,43.04044452229225,43.0412570988235,43.0414529608727,43.0422681189803,43.04145069181221,43.04052060337524,43.04042584761608,43.04159922886644,43.04201330048008,43.03981378312731,43.04079840982678,43.04067831417695,43.04056346097244,43.04078,43.04052,43.04089,43.04025,43.04093,43.04095,43.04171,43.04186,43.04223,43.04116,43.04173,43.04205,43.04087,43.04109,43.04192,43.0419,43.04101,43.0408,43.04099,43.0406,43.04099,43.04181,43.04198,43.04199,43.0411,43.0407,43.04129,43.04206,43.04119,43.04219,43.04086,43.04079,43.04101,43.04057,43.04157,43.04048,43.04217,43.04008],[-70.92238835361134,-70.92647633574134,-70.92559302963868,-70.92349055654469,-70.92519448236543,-70.92480606912038,-70.92494357077297,-70.92390829177904,-70.92659621658179,-70.92703667325813,-70.92401263905883,-70.9251196220666,-70.92384698339323,-70.92287803377978,-70.92255676187645,-70.92403722302429,-70.92314253038785,-70.92283606161779,-70.92158011814409,-70.9225077650118,-70.92217919935878,-70.92396996491308,-70.92388779789064,-70.92155229905879,-70.92510927186544,-70.92618877965756,-70.92229243017044,-70.92496884047731,-70.92333192365679,-70.9161126380901,-70.9239903499476,-70.92480877009741,-70.92516515738041,-70.924994620565,-70.92433734254563,-70.92269257639258,-70.92263721145038,-70.92292458365343,-70.92482396781546,-70.92618862026254,-70.92250139827232,-70.92374414806287,-70.92334120432666,-70.92528628287144,-70.92362285373397,-70.92499957230613,-70.92478665018351,-70.92587382861977,-70.92565663148832,-70.92494824125441,-70.92528374929586,-70.92497688838338,-70.92489634742522,-70.91210219543149,-70.92413511938079,-70.9240823193774,-70.92414007446095,-70.92488058648217,-70.92408433386152,-70.92213180522444,-70.92368979199699,-70.92490901276328,-70.92321794102071,-70.92463569804293,-70.92412774120729,-70.92469412056246,-70.92250607838145,-70.92348637146037,-70.92313820964678,-70.9229251460015,-70.9239493633619,-70.92423186996666,-70.92510617553442,-70.92493799475847,-70.92361522321202,-70.92384613947763,-70.92328787563645,-70.92232325121896,-70.92422353911239,-70.92417316287072,-70.92326505279543,-70.9239019710657,-70.92495814511862,-70.92555549368087,-70.92324181520934,-70.92277330587879,-70.92311032226533,-70.92499957230613,-70.91713196326555,-70.92711029128054,-70.9245177299841,-70.92326635521221,-70.91210219543149,-70.92505737741287,-70.92366152668323,-70.92369619292596,-70.92400993412757,-70.92259778907636,-70.92475119269574,-70.9248942097947,-70.92298013122985,-70.9244133824288,-70.92443307860528,-70.92493191693731,-70.9236211297092,-70.92481721322744,-70.92315986205357,-70.92136038074561,-70.92480691343597,-70.92405109267106,-70.92646519266965,-70.92518643492323,-70.92208384890043,-70.92205003405705,-70.92378503135726,-70.92384609897367,-70.92450855555064,-70.92335474523226,-70.92378208346538,-70.9223557472575,-70.92298266189155,-70.92500745339667,-70.92526483969377,-70.92621203334697,-70.92703949081954,-70.92518744506299,-70.92324856442586,-70.92134670596431,-70.92272591274863,-70.92278961260466,-70.92269538780292,-70.9242726178273,-70.92549627838076,-70.92365938269283,-70.92263206926455,-70.9264490135056,-70.9269803963612,-70.92378176269051,-70.92327448096393,-70.92518024208945,-70.92535668848696,-70.92636787935113,-70.92575990148272,-70.92576424463552,-70.92263721145038,-70.92234432058207,-70.92319667213563,-70.92188949379852,-70.92218472389,-70.92288692986394,-70.92278155980925,-70.92190457423121,-70.92532984886961,-70.92702327657352,-70.92634249478239,-70.92497503261261,-70.92623182181102,-70.92383646795643,-70.92225778221162,-70.92492539031436,-70.92689309975222,-70.92616351733803,-70.92308015812465,-70.9228723092955,-70.92346218433265,-70.9218332932668,-70.92489308398807,-70.92380180173804,-70.92402941004593,-70.92277987288546,-70.92707573636099,-70.92363705599833,-70.92445216096206,-70.92401798416098,-70.92590979339208,-70.9246149858603,-70.92486274766166,-70.9216690994638,-70.92484276510908,-70.9251002644006,-70.92534763223136,-70.92175620811255,-70.92496360714723,-70.92526146162122,-70.92408489654451,-70.92240773589775,-70.8882174089799,-70.92333554883284,-70.92467352081219,-70.92500097963628,-70.92606986469434,-70.92517573824973,-70.92196704924773,-70.92518631910211,-70.92529630066166,-70.92496985194596,-70.92466862437995,-70.92338532686803,-70.92372463267438,-70.92640694209004,-70.92573025078249,-70.92471933577406,-70.92332974707871,-70.92566946450236,-70.92445356072588,-70.92381636196355,-70.9224891282898,-70.92523438836949,-70.92661962930961,-70.92367583447708,-70.92508883897764,-70.92396581027225,-70.92567425113984,-70.92527457601371,-70.92251826488777,-70.92204553735105,-70.92457322303561,-70.92615764076315,-70.92496090697325,-70.92396384107877,-70.92298442632621,-70.92358885620089,-70.92328621823238,-70.92286857533607,-70.92609102489277,-70.92403334859182,-70.92487929302523,-70.92283549930545,-70.92253784403566,-70.92494739688249,-70.92497801422088,-70.92562730521831,-70.92609102489277,-70.92277770376413,-70.92239040624469,-70.92240239513295,-70.92503103391834,-70.92520466584263,-70.92271908461178,-70.92493991181418,-70.92498488386627,-70.92586071398559,-70.92352057958445,-70.9231914323653,-70.92342157476885,-70.92697109871915,-70.92485604705169,-70.92507882093857,-70.92521857512669,-70.92271824117775,-70.9221717073476,-70.92277105670939,-70.92450281068646,-70.92313588440146,-70.92300727924908,-70.9229823327374,-70.92271185589536,-70.92271972769331,-70.92266110766784,-70.92509463480249,-70.92490439549267,-70.92419978121139,-70.92327479185199,-70.92251470934282,-70.92454789716149,-70.92365410743716,-70.92331223785423,-70.93963658670077,-70.92232007352499,-70.92174590497945,-70.92337151460286,-70.92396992201215,-70.92554186123165,-70.92510263164343,-70.92518756089977,-70.92577904872775,-70.92295173230116,-70.92602106689598,-70.92604504336835,-70.92216618278405,-70.92408489654451,-70.92125107379057,-70.92116490229948,-70.92358674603557,-70.92563378108593,-70.92293422161734,-70.92305814872009,-70.92309861456162,-70.92276760277309,-70.92314544533582,-70.92162929161479,-70.92280814779338,-70.80085395625299,-70.92316249598181,-70.92179105153716,-70.924744043956,-70.92629961200967,-70.92376829998651,-70.92250027384786,-70.92237691407419,-70.92162891741637,-70.92476841522162,-70.92534155574621,-70.92637479752634,-70.92350068132588,-70.92395128994239,-70.92500801633561,-70.92554789182645,-70.92556877145053,-70.92275561381064,-70.92325193906208,-70.92195534113986,-70.92171546360744,-70.9260333367515,-70.92141751683633,-70.921606999197,-70.92396254248517,-70.92201002730107,-70.92323815941486,-70.922247944658,-70.92385401606857,-70.92262345385549,-70.92407262649617,-70.92379227737236,-70.92456596449871,-70.92462556722623,-70.92339071089604,-70.92382493490094,-70.92367671587735,-70.92328097879525,-70.92232587864143,-70.92168136954648,-70.92629707711698,-70.92559612673791,-70.9254681963812,-70.92260227001918,-70.92230583576287,-70.92144102508497,-70.92223165273461,-70.9226560472143,-71.2865221153242,-70.92329761452602,-70.92351351367206,-70.92202313985482,-70.92507949914764,-70.92276872738125,-70.92236297008488,-70.92181999359968,-70.92481344113726,-70.92527091642783,-70.92649029560809,-70.92487377791549,-70.92401545226465,-70.92158348985824,-70.92348693396312,-70.92484828033538,-70.92375412890169,-70.92152850917834,-70.92624715292281,-70.92187974538075,-70.92440391775621,-70.92488205388646,-70.92411895638656,-70.92330847825518,-70.92704837941456,-70.92676179541107,-70.92464616708492,-70.92621203334697,-70.92355513983952,-70.92481507521357,-70.92550573284753,-70.92289544346488,-70.92378563329014,-70.92290454220567,-70.92213124310538,-70.92192349396549,-70.92158826648516,-70.92178243451004,-70.92531476380438,-70.92542519287329,-70.92379255866805,-70.92148027186423,-70.92164736916233,-70.92152382523967,-70.92129565916947,-70.92509643897947,-70.92474038543921,-70.92242488287954,-70.92288777336896,-70.92420619022479,-70.92379125924478,-70.92199683374811,-70.92301666044585,-70.921943070956,-70.92701692371749,-70.92527344998494,-70.92546059488286,-70.92489955740449,-70.92454508324028,-70.92463350372066,-70.92405029250364,-70.92376362488892,-70.92677293825456,-70.9250177529987,-70.92646378428351,-70.92569400427452,-70.92495673784852,-70.92512665907059,-70.92644081094372,-70.92236970367682,-70.92338877398153,-70.92158152302272,-70.9219070942555,-70.92366929623837,-70.9264309183597,-70.92414765353891,-70.92526681024471,-70.92621231498904,-70.924631195437,-70.9238009578733,-70.92674176341202,-70.92303210042371,-70.92282810985202,-70.92316183049226,-70.92333161176028,-70.92407347051628,-70.9224182347883,-70.92506261038797,-70.92293572904624,-70.92376531265538,-70.92663274416518,-70.92612220180769,-70.92618833862365,-70.92537470567335,-70.92537611328841,-70.92492651613419,-70.92492921652179,-70.92506378778887,-70.92327054401494,-70.92266456272992,-70.92395994546955,-70.9229484598268,-70.92311116587058,-70.92223679892253,-70.92334500643335,-70.92512069732356,-70.92478434374091,-70.92441985395961,-70.92713060408759,-70.9272198729589,-70.92248061129163,-70.92335337014688,-70.92686208055672,-70.92717996443321,-70.92425100163861,-70.92404449315976,-70.92711620840015,-70.92400065055401,-70.92458555048489,-70.92252340825262,-70.92163397512122,-70.92153103788723,-70.92443605547147,-70.92485644210588,-70.92258616367175,-70.92325521008223,-70.92136552931747,-70.92339018016899,-70.92354526068631,-70.92650087530264,-70.92312473917087,-70.92259750794882,-70.92434567317275,-70.92469564031556,-70.92487602949056,-70.92420951890709,-70.9259,-70.92497,-70.92558,-70.92518,-70.92514,-70.92541,-70.92319000000001,-70.92307,-70.92225999999999,-70.92252000000001,-70.92259,-70.92292999999999,-70.92534999999999,-70.925,-70.92936,-70.92301999999999,-70.92518,-70.925,-70.92498999999999,-70.92498000000001,-70.92485000000001,-70.92381,-70.92278,-70.92261999999999,-70.92476000000001,-70.92578,-70.92243999999999,-70.92246,-70.92261000000001,-70.92289,-70.9259,-70.9248,-70.92501,-70.92496,-70.92400000000001,-70.92523,-70.92289,-70.92489999999999],3,null,null,{"interactive":true,"className":"","stroke":false,"color":["#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#F2F2F2","#F2F2F2","#F2F2F2","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F"],"weight":5,"opacity":0.5,"fill":true,"fillColor":["#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#1A3D82","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#125AA6","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#3182D8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#67ACF8","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#A6D2FB","#F2F2F2","#F2F2F2","#F2F2F2","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#F3BA94","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#DC804D","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#C25623","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#A83E11","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F","#832B0F"],"fillOpacity":0.8},null,null,null,null,["2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2011","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2012","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2013","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2014","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2015","2016","2016","2016","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2019","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2020","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2021","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2022","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#1A3D82","#125AA6","#3182D8","#67ACF8","#A6D2FB","#F2F2F2","#F3BA94","#DC804D","#C25623","#A83E11","#832B0F"],"labels":["2011","2012","2013","2014","2015","2016","2019","2020","2021","2022","2026"],"na_color":null,"na_label":"NA","opacity":1,"position":"bottomright","type":"factor","title":"Year","extra":null,"layerId":null,"className":"info legend","group":null}]}],"setView":[[43.0402,-70.92238999999999],16,[]],"limits":{"lat":[38.53797264518684,52.0328430274638],"lng":[-71.2865221153242,-70.80085395625299]}},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-NESTMAP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Nest locations at Chapman’s Landing across 11 monitoring seasons from 2011 to 2026.
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="change-in-vegetative-composition-over-time" class="level4">
+<h4 class="anchored" data-anchor-id="change-in-vegetative-composition-over-time"><em>Change in Vegetative Composition Over Time</em></h4>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-VEGCOMP-TIME" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-VEGCOMP-TIME-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="BIOL806_FinalProject_DraftStats_files/figure-html/fig-VEGCOMP-TIME-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-VEGCOMP-TIME-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Vegetative composition change at nests and random points across 10 monitoring seasons from 2012-2026. (Note: 2011 was excluded from this chart as vegetative monitoring practices were not standardized until 2012)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="constructing-a-pca-displaying-vegetative-preferences" class="level4">
+<h4 class="anchored" data-anchor-id="constructing-a-pca-displaying-vegetative-preferences"><em>Constructing a PCA Displaying Vegetative Preferences</em></h4>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-RANDVEG-NESTVEG" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-RANDVEG-NESTVEG-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="BIOL806_FinalProject_DraftStats_files/figure-html/fig-RANDVEG-NESTVEG-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-RANDVEG-NESTVEG-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: PCA Biplot showing vegetative characteristics at nests and random points in the marsh.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="ultimate-nest-fate-over-time" class="level4">
+<h4 class="anchored" data-anchor-id="ultimate-nest-fate-over-time"><em>Ultimate Nest Fate Over Time</em></h4>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-NESTFATE-TIME" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-NESTFATE-TIME-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="BIOL806_FinalProject_DraftStats_files/figure-html/fig-NESTFATE-TIME-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-NESTFATE-TIME-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Percentage of ultimate nest fates from 11 monitoring seasons from 2011 to 2026.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="constructing-a-pca-linking-ultimate-nest-fate-to-vegetative-characteristics" class="level4">
+<h4 class="anchored" data-anchor-id="constructing-a-pca-linking-ultimate-nest-fate-to-vegetative-characteristics"><em>Constructing a PCA Linking Ultimate Nest Fate to Vegetative Characteristics</em></h4>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-NESTFATE-VS-VEG" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-NESTFATE-VS-VEG-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="BIOL806_FinalProject_DraftStats_files/figure-html/fig-NESTFATE-VS-VEG-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-NESTFATE-VS-VEG-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: PCA Biplot showing ultimate nest fate versus vegetative characteristics. (Note: UNKNOWN, INACTIVE, and UNKNOWN IF FLEDGE OR FAIL were excluded from this analysis)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="discussion" class="level3">
+<h3 class="anchored" data-anchor-id="discussion"><strong><em>Discussion</em></strong></h3>
+<p>Long-term monitoring at Chapman’s Landing (2011–2026) reveals a clear decoupling between microhabitat nest-site selection and ultimate reproductive successin saltmarsh sparrows. Across all years, nesting females demonstrated consistent, non-random habitat selection at both the community and structural levels (<a href="#fig-NESTMAP" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<p>Compared to random locations across the marsh, nest sites were heavily dominated by <em>Spartina patens</em> and <em>S. alterniflora</em>, largely excluding secondary cover types such as <em>Distichlis spicata</em>, <em>Juncus gerardii</em>, and unvegetated patches (<a href="#fig-VEGCOMP-TIME" class="quarto-xref">Figure&nbsp;2</a>). Structurally, <a href="#fig-RANDVEG-NESTVEG" class="quarto-xref">Figure&nbsp;3</a> shows that vegetation height (Dim1, 50.6%) and thatch depth (Dim2, 17.9%) vary nearly independently across the marsh, and that nests occupy a substantially narrower structural niche than random points. Nests appear tightly constrained to moderate vegetation heights, avoiding the extremely short and tall, while shifting toward deeper thatch layers. A finding consistent with existing literature (<span class="citation" data-cites="ruskin2017">Ruskin et al. (<a href="#ref-ruskin2017" role="doc-biblioref">2017</a>)</span>)</p>
+<p>Despite these microhabitat preferences, fine-scale vegetation structure did not predict ultimate nest fate. In <a href="#fig-NESTFATE-VS-VEG" class="quarto-xref">Figure&nbsp;5</a>, Dim1 (31.9%) reflects overall vegetation height while Dim2 (15.8%) separates thatch depth from vegetation height and overall nest height above the ground. Confidence ellipses for all four nest fates overlap heavily around the origin, indicating that all nests share largely overlapping microhabitat structure. While fledged nests remain tightly centered around moderate vegetation and thatch values, flooded nests shift slightly toward deeper thatch and lower nest-lip heights. Instead, temporal patterns in nest fate (2011–2026) suggest an alternative theory. <a href="#fig-NESTFATE-TIME" class="quarto-xref">Figure&nbsp;4</a> shows that while fledge rates remained relatively high in most active seasons, sharp declines in reproductive output coincided with episodic flooding spikes, notably in 2013, 2021, and 2026. A finding consistent with existing literature (<span class="citation" data-cites="ruskin2015">Ruskin et al. (<a href="#ref-ruskin2015" role="doc-biblioref">2015</a>)</span>).</p>
+</section>
+<section id="conclusion" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion"><em>Conclusion</em></h3>
+<p>Saltmarsh sparrows at Chapman’s Landing consistently identify and select optimal cordgrass-thatch microhabitats, meaning local vegetation structure is not a limiting factor for nest success. Rather, annual reproductive output is primarily governed potentially by landscape-scale tidal and storm-driven flooding. These variables not specifically measured in this dataset or included in this analysis and should be considered further in future studies on saltmarsh sparrow nesting requirements. Conservation and marsh management efforts should therefore prioritize maintaining high-marsh elevation and restoring natural tidal hydrology over manipulating local plant structure alone.</p>
+</section>
+<section id="references" class="level3 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-barbier2013" class="csl-entry" role="listitem">
+Barbier, Edward B., Ioannis Y. Georgiou, Brian Enchelmeyer, and Denise J. Reed. 2013. <span>“The Value of Wetlands in Protecting Southeast Louisiana from Hurricane Storm Surges.”</span> <em>PLoS ONE</em> 8 (3): e58715. <a href="https://doi.org/10.1371/journal.pone.0058715">https://doi.org/10.1371/journal.pone.0058715</a>.
+</div>
+<div id="ref-barbier2011" class="csl-entry" role="listitem">
+Barbier, Edward B., Sally D. Hacker, Chris Kennedy, Evamaria W. Koch, Adrian C. Stier, and Brian R. Silliman. 2011. <span>“The Value of Estuarine and Coastal Ecosystem Services.”</span> <em>Ecological Monographs</em> 81 (2): 169–93. <a href="https://doi.org/10.1890/10-1510.1">https://doi.org/10.1890/10-1510.1</a>.
+</div>
+<div id="ref-correll2016" class="csl-entry" role="listitem">
+Correll, Maureen D., Whitney A. Wiest, Brian J. Olsen, W. Gregory Shriver, Chris S. Elphick, and Thomas P. Hodgman. 2016. <span>“Habitat Specialization Explains Avian Persistence in Tidal Marshes.”</span> <em>Ecosphere</em> 7 (11). <a href="https://doi.org/10.1002/ecs2.1506">https://doi.org/10.1002/ecs2.1506</a>.
+</div>
+<div id="ref-fant2022" class="csl-entry" role="listitem">
+Fant, Charles, Lauren E. Gentile, Nate Herold, et al. 2022. <span>“Valuation of Long-Term Coastal Wetland Changes in the u.s.”</span> <em>Ocean &amp; Coastal Management</em> 226 (July): 106248. <a href="https://doi.org/10.1016/j.ocecoaman.2022.106248">https://doi.org/10.1016/j.ocecoaman.2022.106248</a>.
+</div>
+<div id="ref-gjerdrum2005" class="csl-entry" role="listitem">
+Gjerdrum, Carina, Chris S. Elphick, and Margaret Rubega. 2005. <span>“Nest Site Selection and Nesting Success in Saltmarsh Breeding Sparrows: The Importance of Nest Habitat, Timing, and Study Site Differences.”</span> <em>The Condor</em> 107 (4): 849–62. <a href="https://doi.org/10.1093/condor/107.4.849">https://doi.org/10.1093/condor/107.4.849</a>.
+</div>
+<div id="ref-greenberg2006" class="csl-entry" role="listitem">
+Greenberg, Russell, Christopher Elphick, J Cully Nordby, et al. 2006. <em>Flooding and Predation: Trade-Offs in the Nesting Ecology of Tidal-Marsh Sparrows</em>.
+</div>
+<div id="ref-greenlaw2020" class="csl-entry" role="listitem">
+Greenlaw, Jon S., Chris S. Elphick, William Post, and James D. Rising. 2020. <em>Saltmarsh Sparrow (Ammospiza Caudacuta)</em>. March 4. <a href="https://doi.org/10.2173/bow.sstspa.01">https://doi.org/10.2173/bow.sstspa.01</a>.
+</div>
+<div id="ref-gregoryshriver2004" class="csl-entry" role="listitem">
+Gregory Shriver, W, Thomas P Hodgman, James P Gibbs, and Peter D Vickery. 2004. <span>“Landscape Context Influences Salt Marsh Bird Diversity and Area Requirements in New England.”</span> <em>Biological Conservation</em> 119 (4): 545–53. <a href="https://doi.org/10.1016/j.biocon.2004.01.016">https://doi.org/10.1016/j.biocon.2004.01.016</a>.
+</div>
+<div id="ref-jones2001a" class="csl-entry" role="listitem">
+Jones, Jason. 2001. <span>“Habitat Selection Studies in Avian Ecology: A Critical Review.”</span> <em>The Auk</em> 118 (2): 557–62. <a href="https://doi.org/10.1093/auk/118.2.557">https://doi.org/10.1093/auk/118.2.557</a>.
+</div>
+<div id="ref-klingbeil2021" class="csl-entry" role="listitem">
+Klingbeil, Brian T., Jonathan B. Cohen, Maureen D. Correll, et al. 2021. <span>“High Uncertainty over the Future of Tidal Marsh Birds Under Current Sea-Level Rise Projections.”</span> <em>Biodiversity and Conservation</em> 30 (2): 431–43. <a href="https://doi.org/10.1007/s10531-020-02098-z">https://doi.org/10.1007/s10531-020-02098-z</a>.
+</div>
+<div id="ref-mitsch2000" class="csl-entry" role="listitem">
+Mitsch, William J., and James G. Gosselink. 2000. <span>“The Value of Wetlands: Importance of Scale and Landscape Setting.”</span> <em>Ecological Economics</em> 35 (1): 25–33. <a href="https://doi.org/10.1016/s0921-8009(00)00165-8">https://doi.org/10.1016/s0921-8009(00)00165-8</a>.
+</div>
+<div id="ref-ruskin2017" class="csl-entry" role="listitem">
+Ruskin, Katharine J., Matthew A. Etterson, Thomas P. Hodgman, et al. 2017. <span>“Demographic Analysis Demonstrates Systematic but Independent Spatial Variation in Abiotic and Biotic Stressors Across 59 Percent of a Global Species Range.”</span> <em>The Auk</em> 134 (4): 903–16. <a href="https://doi.org/10.1642/auk-16-230.1">https://doi.org/10.1642/auk-16-230.1</a>.
+</div>
+<div id="ref-ruskin2015" class="csl-entry" role="listitem">
+Ruskin, Katharine J., Thomas P. Hodgman, Matthew A. Etterson, and Brian J. Olsen. 2015. <span>“Divergent Oviposition Preferences of Sister Species Are Not Driven by Nest Survival: The Evidence for Neutrality.”</span> <em>Behavioral Ecology and Sociobiology</em> 69 (10): 1639–47. <a href="https://doi.org/10.1007/s00265-015-1975-0">https://doi.org/10.1007/s00265-015-1975-0</a>.
+</div>
+<div id="ref-shriver2010" class="csl-entry" role="listitem">
+Shriver, W. Gregory, Thomas P. Hodgman, James P. Gibbs, and Peter D. Vickery. 2010. <span>“Home Range Sizes and Habitat Use of Nelson’s and Saltmarsh Sparrows.”</span> <em>The Wilson Journal of Ornithology</em> 122 (2): 340–45. <a href="https://doi.org/10.1676/09-149.1">https://doi.org/10.1676/09-149.1</a>.
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

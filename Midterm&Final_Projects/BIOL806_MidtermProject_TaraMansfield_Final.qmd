@@ -1,0 +1,76 @@
+---
+title: "BIOL806_MidtermProject_TaraMansfield"
+author: "Tara Mansfield"
+format: html
+editor: visual
+---
+
+## **Temporal & Seasonal Patterns in Avian Abundance at Whitelands Wood, England**
+
+**Author**: Tara Mansfield
+
+**Course**: BIOL806 Data Science with R for the Life Sciences
+
+**Instructors**: Dr. Easton White (professor) & Faith Fring (teaching assistant)
+
+## Abstract
+
+## Introduction
+
+Biological diversity is the sum of the biotic variation that exists in the world; it encompasses all forms, levels, and combinations of natural variation from that of genes to entire ecosystems (Gaston & Spicer 2013). Measuring biodiversity is crucial to understanding the health and conservation needs of a system, region, community, etc. (Morton & Hill 2014). Long-term surveys give researchers insight into patterns that can emerge across years, while observations collected at different times of year can reveal important seasonal changes associated with ecosystem services and community behavior.
+
+The vast scale at which biological diversity, or biodiversity is measured makes it increasingly difficult to assess. The most surface level evaluation of biodiversity is the combination of species richness, total number of species, and species evenness, the distribution of those species across a given area or ecosystem (Humphrey et al. 1995). Measuring the biodiversity of one class or order can allow for greater insight into the health of an ecosystem without the need to measure the entire ecosystem.
+
+Birds are excellent indicators of ecosystem condition and change over time because they are highly responsive to environmental change, have important ecological functions, are relatively easy and cheap to monitor, and have a long history of international monitoring (U.S. Geological Survey 2022).
+
+For decades, breeding populations of farmland and woodland breeding birds across England have been declining; a trend that’s been shared across much of Europe and the rest of the world (Vanhinsbergh et al. 2003). Seasonal variation is particularly important in bird communities. Many species migrate between breeding and wintering areas, while resident species may change their activity patterns in response to breeding, food availability, and environmental conditions. Understanding the differences in bird biodiversity across different temporal ranges is integral to understanding not only local breeding bird declines, but also the larger community of birds (Berthold 2001) that utilize British woodlands during migration.
+
+The BioTIME database provides long-term ecological observations that can be used to investigate biodiversity patterns through time (Dornelas et al., 2025). This study utilizes BioTIME Study 814, the Whitelands Wood Birds Survey in England. The study reports point count observations made by an experienced ornithologist during spring and summer over the course of 13 years, making it an excellent candidate for observing migrational and breeding bird population change over time.
+
+The objectives of this study were to evaluate long-term changes in bird abundance and species richness and to investigate seasonal variation in recorded abundance. The research questions investigated were: 1) Does bird abundance vary between spring migration and late summer? 2) How does the abundance of the five most prominent species present change over time?
+
+## Methods
+
+***Study Area & Data Source***
+
+Data were obtained from the Whitelands Wood Birds Survey, BioTIME Study 814, available through the BioTIME database (Dornelas et al., 2025). The study area is located in southern England, just west of South Downs National Park, and includes woodland habitats within a temperate broadleaf and mixed forest biome. The survey spans 2006–2018 and used a 1.5 km walking transect, with observations recorded within 100m radius of said transect. Sampling was conducted monthly from March to September by the same experienced ornithologist.
+
+The database study page reports 1,072 records and 31 distinct bird species. The raw data were downloaded, imported into RStudio, and inspected to identify the sampling date (month and year), species identification, and abundance.
+
+***Data Cleaning & Preparation***
+
+The raw dataset submitted to BioTIME was somewhat pre-cleaned of missing values and zeros according to its metadata. Additional cleaning of data unrelated to the questions of this study include biomass, sample description, day, latitude, and longitude. Data preparation, analysis, and visualization were completed in RStudio (RStudio Team 2019) using R 4.3.3 (R Core Team 2024) along with the tidyverse (Wickham et al. 2019), dplyr (Wickham et al. 2023), kableExtra (Zhu et al. 2026), and vegan (Oksanen et al. 2025) packages.
+
+Species-level records were aggregated within each year to calculate annual total abundance and observed species richness. Total abundance was calculated as the sum of recorded individuals, while species richness was defined as the number of species with positive recorded abundance.
+
+***Seasonal Abundance Analysis***
+
+Months were categorized into two groups: “Spring migration” and “Late summer” to assess seasonal variation in species detection and abundance. Spring migration consisted of all observations made from March to June and Late summer consisted of all observations made from July to September across the 13 year study period.
+
+Bird abundance was first summed across species for every season for every year surveyed. Comparing mean abundance per year rather than unadjusted seasonal totals helps reduce the influence of unequal numbers of sampling occasions. A summary of mean abundance between seasons was calculated to show overall comparison across all surveys; 2006 was dropped from this summary due to its surveys beginning in late summer only. This was then plotted as a bar chart to show the comparison of mean abundance across seasons.
+
+***Temporal Abundance Analysis***
+
+Dataframes and calculations created in the previous section were used to answer questions on top species’ abundance change over time. The top five most abundant species present throughout the 13 year study period were calculated by summing abundance by species and slicing after the top five. A new dataframe containing only these five species was created and plotted as a line graph to show abundance change over time.
+
+## Results
+
+***Seasonal Variation in Bird Abundance***
+
+Recorded bird abundance was compared between spring migration (March–June) and late summer (July–August). The comparison included 12 years out of the 13 total survey years with observations in both periods.
+
+Total seasonal abundance for spring migration across the entire study period was 2,483 individuals and 1,955 individuals during late summer (Figure 1). Mean seasonal abundance was 206.9167 individuals during spring migration and 149.6667 individuals during summer migration from 2007 to 2018. The estimated mean within-year difference, calculated as spring minus late summer abundance, was 57.25 individuals per season.
+
+***Figure 1.*** *Total bird abundance and species composition during spring migration and late summer at Whitelands Wood, 2007-2018.*
+
+***Long-Term Patterns in Most Prominent Bird Abundance***
+
+The top five occurring species across the entire 13 year survey period were Common wood pigeon (*Columba palumbus*) with 1,520 individuals, European robin (*Erithacus rubecula*) with 488 individuals, Eurasian blue tit (*Cyanistes caeruleus*) with 415 individuals, Coal tit (*Periparus ater*) with 288 individuals, and Eurasian chaffinch (*Fringilla coelebs*) with 230 individuals.
+
+***Figure 2.*** *Change in abundance of top five most abundant species at Whitelands Wood, 2006–2018.*
+
+The most abundant species per year can be seen below Table 1 and seen in Figure 3. Most species remain consistent with the overall most abundant species, though some species such as the Western jackdaw (*Coleus monedula*), Carrion crow (*Corvus corone*), Common chiffchaff (*Phylloscopus collybita*), and Eurasian blackcap (*Sylvia atricapilla*) appear within the top five in some years and not others.
+
+***Figure 3.*** *Top five most abundant species per year at Whitelands Wood, 2006–2018.*
+
+## Discussion

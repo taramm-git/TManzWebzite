@@ -1,0 +1,203 @@
+---
+title: "BIOL806_MidtermProject_WhitelandsWoods"
+format:
+  pdf:
+    toc: true
+    code-overflow: wrap
+    code-fold: true
+    embed-resources: true
+execute: 
+  warning: FALSE
+  message: FALSE
+editor_options: 
+  chunk_output_type: console
+---
+
+## Step 0. Load in Dataset & Project Packages
+
+```{r}
+#load in dataset
+whitelands_raw <- read.csv("whitelands_raw.csv")
+whitelands_meta <- read.csv("whitelands_meta.csv")
+
+str(whitelands_raw)
+str(whitelands_meta)
+
+#load packages
+library(tidyverse)
+library(dplyr)
+library(vegan)
+library(kableExtra)
+```
+
+##Step 1. Clean & Explore Dataset
+
+```{r}
+whitelands <- whitelands_raw %>%
+  select(-c("BIOMAS", "DAY")) 
+#removed columns w/ only NA data - not going to pertain to project question
+
+whitelands_exp <- whitelands %>%
+  group_by(valid_name) %>%
+  summarize(total_abundance = sum(ABUNDANCE))
+str(whitelands_exp)
+#wanted total abundance to be next to valid_name
+#spp richness = 31 as provided by meta data
+
+shannon_diversity <- diversity(whitelands_exp$total_abundance, index = "shannon")
+print(shannon_diversity)
+#shannon diversity of 2.487538
+```
+
+##Step 1.1 Research Question Development Does bird abundance vary between spring migration and late summer?
+
+1) Does bird abundance vary between spring migration and late summer? 
+2) How does the abundance of the five most prominent species present change over time?
+
+## Step 2. Q1 Data Prep -> Does bird abundance vary between spring migration and late summer? 
+
+```{r}
+#want data specifically surrounding seasonal observations - nothing else
+str(whitelands)
+
+seasonal_data <- whitelands %>%
+  select(- c(SAMPLE_DESC, LATITUDE, LONGITUDE)) %>%
+  mutate(SPECIES = valid_name, valid_name = NULL) %>%
+  relocate(SPECIES, .before = ABUNDANCE)
+
+#want a "seasons" column
+seasonal_data <- seasonal_data %>%
+  mutate(SEASON = case_when(
+      MONTH %in% 3:6 ~ "Spring migration",
+      MONTH %in% 7:9 ~ "Late summer"))
+str(seasonal_data)
+
+#add column for total abundance by season
+seasonal_abundance <- seasonal_data %>%
+  group_by(SPECIES, YEAR, SEASON) %>%
+  summarize(TOT_ABUNDANCE = sum(ABUNDANCE), .groups = "drop")
+print(seasonal_abundance)
+
+#map out abundance change over time
+ggplot(seasonal_abundance, aes(x = SEASON, y = TOT_ABUNDANCE)) +
+  geom_bar(stat = "identity", aes(fill = SPECIES)) +
+  theme_bw() +
+  ylab("Total abundance") +
+  xlab("Season") +
+  labs(fill = "Species")
+```
+
+##Step 2.1 Q1 Continued Analysis
+
+```{r}
+seasonal_totals <- seasonal_data %>%
+  group_by(SEASON) %>%
+  summarize(TOT_ABUNDANCE = sum(ABUNDANCE), .groups = "drop")
+print(seasonal_totals)
+
+#mean abundance per sruvey for each yr + season
+season_year <- seasonal_abundance %>%
+  group_by(YEAR, SEASON) %>%
+  summarise(MEAN_ABUNDANCE = mean(sum(TOT_ABUNDANCE)),
+    NUM_SURVEYS = n(), .groups = "drop")
+print(season_year)
+
+#keep years in both seasons
+season_wide <- season_year %>%
+  select(YEAR, SEASON, MEAN_ABUNDANCE) %>%
+  pivot_wider(names_from = SEASON, 
+              values_from = MEAN_ABUNDANCE) %>%
+  drop_na("Spring migration", "Late summer")
+print(season_wide)
+
+#summarize the seasonal comparison
+season_summary <- season_wide %>%
+  summarise(COMP_YRS = n(),
+    SPRING_MEAN = mean(`Spring migration`),
+    SUMMER_MEAN = mean(`Late summer`),
+    MEAN_DIFF = mean(`Spring migration` - `Late summer`))
+print(season_summary)
+
+#pretty table maybe(?)
+kable(season_summary, digits = 4, caption = "Seasonal bird abundance summary")
+```
+
+## Step 3. Q2 Data Analysis -> How does the abundance of the five most prominent species present change over time?
+
+```{r}
+#use dataframes made in previous analysis on top 5 abundance per year
+str(seasonal_abundance)
+str(season_year)
+
+#this ended up giving top 5 for every year - useful, but doesn't answer research question
+top_spp_abundance <- seasonal_data %>%
+  group_by(SPECIES, YEAR) %>%
+  summarize(SPP_ABUNDANCE = sum(ABUNDANCE))
+print(top_spp_abundance)
+
+top_spp_abundance <- top_spp_abundance %>%
+  group_by(YEAR) %>%
+  slice_max(SPP_ABUNDANCE, n = 5)
+print(top_spp_abundance)
+
+#visualize data
+ggplot(top_spp_abundance, aes(x = YEAR, y = SPP_ABUNDANCE, fill = SPECIES)) +
+  geom_bar(stat = "identity") +
+  xlab("Year") +
+  ylab("Abundance") +
+  labs(fill = "Species") +
+  theme_bw()
+
+#pretty table maybe (?)
+kable(top_spp_abundance, caption = "Top fivemost abundant species per year")
+
+#get it right this time
+#find top 5 most abundant spp over course of survey
+top_abundance <- seasonal_data %>%
+  group_by(SPECIES) %>%
+  summarise(SPP_ABUNDANCE = sum(ABUNDANCE, na.rm = TRUE)) %>%
+  arrange(desc(SPP_ABUNDANCE)) %>%
+  slice_head(n = 5)
+print(top_abundance)
+
+#visualize data
+ggplot(top_abundance, aes(x = reorder(SPECIES, -SPP_ABUNDANCE), 
+                          y = SPP_ABUNDANCE, fill = SPECIES)) +
+  geom_bar(stat = "identity") + 
+  xlab("Species") +
+  ylab("Abundance") +
+  theme_bw() +
+  theme(legend.position = "none")
+
+#get top abundance from every year of top five of all years
+top_abundance_AGAIN <- seasonal_data %>%
+  filter(SPECIES == c("Columba palumbus", "Erithacus rubecula", "Cyanistes caeruleus", "Periparus ater", "Fringilla coelebs")) %>% 
+  group_by(SPECIES, YEAR) %>%
+  summarise(SPP_ABUNDANCE = sum(ABUNDANCE, na.rm = TRUE))
+
+#avg abundance across surveys
+kable(top_abundance_AGAIN %>%
+  group_by(SPECIES) %>%
+  summarize(AVG_ABUNDANCE = mean(SPP_ABUNDANCE)),
+  digits = 2)
+
+#plot final values (2 options)
+ggplot(top_abundance_AGAIN, aes(x = YEAR, y = SPP_ABUNDANCE)) +
+  geom_point(aes(color = SPECIES)) +
+  geom_line(aes(color = SPECIES)) +
+  ylab("Abundance") +
+  xlab("Year") +
+  labs(color = "Species") +
+  theme_bw()
+
+#going with this one
+ggplot(top_abundance_AGAIN, aes(x = YEAR, y = SPP_ABUNDANCE)) +
+  geom_point(aes(color = SPECIES)) +
+  geom_line(aes(color = SPECIES)) +
+  facet_wrap(~SPECIES) +
+  ylab("Abundance") +
+  xlab("Year") +
+  labs(color = "Species") +
+  theme_bw() +
+  theme(legend.position = "none")
+```

@@ -1,0 +1,695 @@
+---
+title: "Examining How Nest Success & Available Vegetation at Chapman's Landing Have Changed Over the Last 15 Years"
+author: Tara Mansfield
+format: 
+  html:
+    <style>
+    mainfont: "Times New Roman"
+    fontsize: "11pt"
+    include-in-header:
+          }
+      text: |
+        <style>
+          body {
+            line-height: 1.5;
+editor: visual
+editor_options: 
+  chunk_output_type: console
+bibliography: references.bib
+---
+
+### ***Introduction***
+
+#### *Saltmarshes*
+
+Saltmarshes are unique, tidal wetlands that act as important ecotones between marine and terrestrial landscapes (@mitsch2000). They are some of the most productive ecosystems in the world, hosting a myriad of flora and fauna adapted to their dynamic nature (@greenberg2006; @barbier2011). Saltmarshes provide valuable and essential ecosystem services such as coastline protection, carbon storage, and water filtration, as well as providing habitat for unique communities of plants and wildlife (@barbier2011; @mitsch2000). The importance of these services has grown exponentially over the past two decades as marsh disappearance has reached alarming rates due to sea level rise, subsidence, and human encroachment preventing marshes from migrating landward (@fant2022; @barbier2011) The United States, home to roughly one-third of the world’s saltmarshes, has lost over fifty percent of its tidal marshes in the past century alone, leaving coastal communities and wildlife specialized to these ecosystems at increased risk (@barbier2013; @fant2022).
+
+#### *Saltmarsh Sparrows*
+
+Few vertebrates have been able to successfully adapt to the harsh environment of saltmarshes (@greenberg2006). There are currently twenty two bird species adapted to live in these dynamic conditions; those with the highest degree of specialization are declining at a disproportionate rate across the Northeastern United States (@correll2016; @klingbeil2021).
+
+Saltmarsh sparrows (*Ammospiza caudacuta*) are ground-nesting, saltmarsh obligate passerines extremely vulnerable to habitat degradation and sea-level rise (@greenlaw2020). They are habitat specialists that only live in the tidal saltmarshes of the Eastern Coast of the United States; breeding from southern Maine to Virginia, and wintering from the southern portion of the breeding range south to the Florida Gulf (@shriver2010). The main cause for saltmarsh sparrow (SALS) nest failure in New England saltmarshes is flooding (@ruskin2017). Understanding the factors that influence sparrow nesting behavior and nest site selection are imperative to creating and implementing effective management plans to encourage nesting and nest success in this rapidly declining species.
+
+#### *Nesting Behavior & Requirements*
+
+The relationship between avian nest survival and habitat selection has important implications for species distributions and for conservation planning (@jones2001a). Though nesting preferences change based on locale and region, saltmarsh sparrows have displayed preferences when selecting nesting sites (@gjerdrum2005). The primary cause for SALS nest failure is flooding (@ruskin2017); nest sites are chosen primarily to minimize chances of flooding and maximize potential for reproductive success (@gjerdrum2005). Because sites are chosen to avoid flooding events, vegetation height and density are the primary factors that drive nest location selection (@gjerdrum2005). While saltmarsh sparrows nest in a number of marsh grass species including *Juncus gerardii*, *Spartina alterniflora*, and *S. patens* (@gregoryshriver2004) they show varying or negligible preference for one or the other across sites (@gjerdrum2005). 
+
+### ***Research Objective & Questions***
+
+The primary objective of this study is to examine how nest success has changed over time at Chapman's Landing, a highly productive SALS breeding site that has been declining in recent years.
+
+In order to answer this objective three main questions must be answered:
+
+1.  How has vegetation at Chapman's Landing changed over time?
+
+2.  How has nest success rates changed over time?
+
+3.  What factors impact nest success and presence the most?
+
+### ***Methods***
+
+#### *Study Area & Data Source*
+
+The study site for this research is Chapman's Landing Marsh in Stratham, NH. Chapman's Landing, or CL, is a small (\~11 ha), inland bay marsh with high SALS presence and productivity. Intensive demographic monitoring has been conducted at this site since 2011.
+
+Data for this project was sourced from the Saltmarsh Habitat and Avian Research Program ([SHARP](https://www.tidalmarshbirds.org/index.php/publicly-availablr-products/products)), a collaborative network of researchers, governmental agencies, and conservation groups studying tidal marsh birds and their habitat a long the Atlantic coast.
+
+#### *Data Cleaning*
+
+Raw data was obtained from the SHARP online database and was collected over the course of 11 field seasons (late-May to early-September) from 2011-2026. Data was downloaded as a .csv file and uploaded into RStudio using R 4.3.3 and cleaned of any columns not pertaining to research questions and of any *NA*s or *NOT REC*.
+
+#### *Nest Locations & Site Visualization*
+
+Nests from all 11 monitoring seasons were visualized in an interactive map using ESRI World Satellite Imagery and the leaflet package in RStudio.
+
+Prior to 2026, all nest coordinates were recorded using UTM Easting and Northing. These were converted to latitude and longitude using the sf package in RStudio.
+
+#### *Analysis and Collection of Vegetation Data*
+
+Percent vegetative composition was calculated for each recorded point at both nests and random locations. The 2011 season was excluded from this section of analysis because vegetative monitoring had not been standardize until 2012.
+
+Vegetative composition as measured based on percent cover of dominant vegetation at both nests and paired random points within a 1m radius. Percent cover is visually estimated for each vegetation cover type with rare cover types being expressed in an "Other field.
+
+Because number of nests found, number of random points paired with nests, and amount of data discarded due to *N*As, percent cover was proportioned for each season and separated by point type. Total percent cover for each season was then visualized using a stacked bar chart.
+
+Establishing SALS nest site selection through vegetative characteristics was calculated using a manova and by constructing a PCA Biplot.
+
+Vegetative characteristics incorporated in these tests include: max vegetation height (cm), average vegatation height (cm), and thatch depth (cm). Each of these characteristics are measured a both nests and random points. At each point type, five recordings of max vegetation height, average height, and thatch depth were taken; at the center of each point and at four midpoints of the circles' 1m radius.
+
+#### *Analysis & Collection of Nest Data*
+
+SALS nests are located through exhaustive searches and monitored every 3-4 days to completion (either fledge or failure). Information such as surrounding vegetation, vegetation used to construct the nest, and nest height (cm) was collected. Ultimate nest fate was assigned for all 515 nests from all 11 seasons from 2011 to 2026 based on success fledging or type of failure.
+
+Because number of nests found differs each season, percent ultimate nest fate was proportioned for each season. Total percent fate for each season was then visualized using a stacked bar chart.
+
+Establishing vegetative differences between successful and unsuccessful nests was calculated using a manova and by constructing a PCA Biplot.
+
+Vegetative characteristics incorporated in these tests include: max vegetation height (cm), thatch depth (cm), distance from lip of nest bowl to ground (cm), and distance from bottom of nest bowl to ground (cm). At each point type, five recordings of max vegetation height and thatch depth were taken; at the center of each point and at four midpoints of the circles' 1m radius.
+
+### ***Results***
+
+The code for this research is included in the R Markdown file as well as this projects repository with can be found here: <https://github.com/taramm-git/TManzWebzite.git>
+
+```{r}
+#| include: false
+#| message: false
+
+
+#load up packages + dataset
+library(tidyverse)
+library(dplyr)
+library(BetterReg)
+library(readr)
+
+#install.packages("NatParksPalettes")
+#install.packages("devtools")
+library(devtools)
+library(NatParksPalettes)
+library(remotes)
+#devtools::install_github("kevinsblake/NatParksPalettes")
+
+CL_veg_raw <- read_csv("C:/Users/Tara Mansfield/OneDrive/Documents/BIOL_806_2026/DataScience/Midterm&Final_Projects/CL_AllVeg.csv")
+
+#view(CL_veg_raw)
+str(CL_veg_raw)
+```
+
+```{r}
+#| include: false
+#| message: false
+
+#select for relevant columns
+CL_veg <- CL_veg_raw %>% 
+  dplyr :: group_by(Point_Type, MP1_Avg, MP1_Tallest, MP1_Tallest_Sp, MP1_Thatch, 
+                MP2_Avg, MP2_Tallest, MP2_Tallest_Sp, MP2_Thatch, 
+                MP3_Avg, MP3_Tallest, MP3_Tallest_Sp, MP3_Thatch, 
+                MP4_Avg, MP4_Tallest, MP4_Tallest_Sp, MP4_Thatch, 
+                Cent_Avg, Cent_Tallest, Cent_Tallest_Sp, Cent_Thatch) %>%
+  ungroup()
+
+str(CL_veg)
+```
+
+```{r}
+#| include: false
+#| message: false
+
+#select relevant columns + remove missing variables
+CL_veg_model <- CL_veg %>%
+  dplyr::select(Point_Type, MP1_Avg, MP1_Tallest, MP1_Thatch, 
+                MP2_Avg, MP2_Tallest, MP2_Thatch, 
+                MP3_Avg, MP3_Tallest, MP3_Thatch, 
+                MP4_Avg, MP4_Tallest, MP4_Thatch, 
+                Cent_Avg, Cent_Tallest, Cent_Thatch) %>%
+  mutate(across(where(is.character), ~ na_if(., "NOT REC"))) %>%
+  mutate(across(where(is.integer), ~ na_if(., "NOT REC")))
+
+CL_veg_model <- CL_veg_model %>%
+  drop_na()
+
+print(CL_veg_model)
+str(CL_veg_model)
+```
+
+#### *Mapping Nests Across Monitoring Seasons*
+
+```{r}
+#| include: false
+#| message: false
+
+
+#need to get file w/ GPS coordinates for nests
+CL_nests <- read.csv("C:/Users/Tara Mansfield/OneDrive/Documents/BIOL_806_2026/DataScience/Midterm&Final_Projects/CL_AllNests.csv")
+str(CL_nests)
+view(CL_nests)
+
+#need to convert easting northing to lat long
+#install.packages("sf")
+library(sf)
+utm_epsg <- 32619
+
+#isolate UTM rows
+CL_UTM <- CL_nests %>%
+  drop_na() %>%
+  dplyr::select(-c(Longitude, Latitude))
+
+CL_UTM <- CL_UTM %>%
+  st_as_sf(coords = c("Easting", "Northing"), crs = utm_epsg, remove = FALSE) %>%
+  st_transform(crs = 4326) %>%
+  mutate(
+    Longitude = st_coordinates(.)[, 1],
+    Latitude = st_coordinates(.)[, 2]) %>%
+  st_drop_geometry()
+str(CL_UTM)
+#view(CL_UTM)
+
+#combine back into one dataset
+CL_nests <- CL_nests %>%
+  slice(-(1:476)) %>%
+  dplyr::mutate(
+    Longitude  = as.numeric(Longitude),
+    Latitude  = as.numeric(Latitude))
+str(CL_nests)
+
+CL_nests <- bind_rows(CL_UTM, CL_nests)
+#view(CL_nests)
+
+#now clean to get ride of unnecessary rows
+CL_nests_clean <- CL_nests %>%
+  dplyr::select(-c(Species, Altricial, Site_Code:Easting)) 
+str(CL_nests_clean)
+
+#now i can finally map sweet baby jesus
+#install.packages("leaflet")
+#install.packages("maps")
+#install.packages("ggspatial")
+
+library(leaflet)
+library(maps)
+library(ggspatial)
+
+#need to make color palette good for leaflet
+pal <- colorFactor(
+  palette = as.character(natparks.pals("Arches")),
+  domain = CL_nests_clean$Year)
+str(pal) 
+
+#making interactive map w/ legend
+leaflet(CL_nests_clean) %>% 
+  addProviderTiles(providers$Esri.WorldImagery) %>%
+  setView(lng = -70.92239, lat = 43.0402, zoom = 16)%>%
+  addCircleMarkers(
+    lng = ~Longitude,
+    lat = ~Latitude,
+    radius = 3,
+    label = ~Year, 
+    color = ~pal(Year),
+    fillOpacity = 0.8,
+    stroke = FALSE)  %>%
+  addLegend(
+    position = "bottomright",
+    pal = pal,
+    values = ~Year,
+    title = "Year",
+    opacity = 1)
+```
+
+```{r}
+#| echo: false
+#| label: fig-NESTMAP
+#| fig-cap: "Nest locations at Chapman's Landing across 11 monitoring seasons from 2011 to 2026."
+
+leaflet(CL_nests_clean) %>% 
+  addProviderTiles(providers$Esri.WorldImagery) %>%
+  setView(lng = -70.92239, lat = 43.0402, zoom = 16)%>%
+  addCircleMarkers(
+    lng = ~Longitude,
+    lat = ~Latitude,
+    radius = 3,
+    label = ~Year, 
+    color = ~pal(Year),
+    fillOpacity = 0.8,
+    stroke = FALSE)  %>%
+  addLegend(
+    position = "bottomright",
+    pal = pal,
+    values = ~Year,
+    title = "Year",
+    opacity = 1)
+
+```
+
+#### *Change in Vegetative Composition Over Time*
+
+```{r}
+#| include: false
+#| message: false
+
+#need to figure out how to visualize percent composition change over time
+print(CL_veg_raw)
+str(CL_veg_raw)
+
+#clean, fixed unvegetated comp bc too many had NOT REC, then got rid of remaining NOT RECs
+CL_veg_comp <- CL_veg_raw %>%
+  dplyr::select(Point_Type, Veg_Point_Id, 
+                Unvegetated_Comp, Spartina_Alterniflora_Comp, 
+                Spartina_Patens_Comp, Distichlis_Spicata_Comp, 
+                Juncus_Gerardii_Comp, Other_Sp_Comp) %>%
+  mutate(Unvegetated_Comp = as.numeric(
+    ifelse(Unvegetated_Comp == "NOT REC", 0, Unvegetated_Comp))) %>%
+  mutate(across(where(is.character), ~ na_if(., "NOT REC")))
+view(CL_veg_comp)
+
+#drop NAs
+CL_veg_comp <- CL_veg_comp %>%
+  drop_na()
+view(CL_veg_comp)
+
+#pivot longer <- need to first convert from chr to num for all values
+str(CL_veg_comp)
+
+CL_veg_comp_long <-CL_veg_comp %>%
+  dplyr::mutate(
+    Unvegetated_Comp = as.numeric(Unvegetated_Comp),
+    Spartina_Alterniflora_Comp = as.numeric(Spartina_Alterniflora_Comp), 
+    Spartina_Patens_Comp = as.numeric(Spartina_Patens_Comp), 
+    Distichlis_Spicata_Comp = as.numeric(Distichlis_Spicata_Comp),
+    Juncus_Gerardii_Comp = as.numeric(Juncus_Gerardii_Comp),
+    Other_Sp_Comp = as.numeric(Other_Sp_Comp)) %>%
+  pivot_longer(names_to = "Spp_Veg_Comp", 
+               values_to = "Per_Veg_Comp",
+               cols = Unvegetated_Comp:Other_Sp_Comp)
+
+view(CL_veg_comp_long)
+
+#going in and adding season manually - couldn't figure out how to do in R bc of all the different veg point ID names
+write_csv(CL_veg_comp_long, "C:/Users/Tara Mansfield/OneDrive/Documents/BIOL_806_2026/DataScience/Midterm&Final_Projects/CL_Per_Comp.csv")
+
+CL_veg_comp_longer <- read_csv("C:/Users/Tara Mansfield/OneDrive/Documents/BIOL_806_2026/DataScience/Midterm&Final_Projects/CL_Per_Comp_Longer.csv")
+
+view(CL_veg_comp_longer)
+
+#need to get total % comps for each spp across each year
+CL_total_veg_comp <- CL_veg_comp_longer %>%
+  group_by(Point_Type, Season, Spp_Veg_Comp) %>%
+  summarise(Mean_Per_Comp = mean(Per_Veg_Comp, na.rm = TRUE), .groups = "drop") %>%
+  group_by(Point_Type, Season) %>%
+  mutate(Total_Per_Comp = (Mean_Per_Comp / sum(Mean_Per_Comp)) * 100) %>%
+  ungroup() %>%
+  mutate(Season = as.factor(Season))
+view(CL_total_veg_comp)
+
+#want specific colors w/in natparks palette
+pal_torres <- natparks.pals("Torres")
+print(pal_torres)
+
+my_species_colors <- c(
+  "Spartina_Alterniflora_Comp" = pal_torres[9],
+  "Spartina_Patens_Comp" = pal_torres[10],
+  "Distichlis_Spicata_Comp" = pal_torres[1],
+  "Juncus_Gerardii_Comp" = pal_torres[2],
+  "Other_Sp_Comp" = pal_torres[3],
+  "Unvegetated_Comp" = pal_torres[7])
+
+#time to plot
+ggplot(CL_total_veg_comp, aes(x = Season, y = Total_Per_Comp, fill = Spp_Veg_Comp)) + 
+  geom_col(position = "stack", width = 0.75) +
+  scale_fill_manual(values = my_species_colors,
+                    breaks = c(
+                      "Spartina_Alterniflora_Comp",
+                      "Spartina_Patens_Comp",
+                      "Distichlis_Spicata_Comp",
+                      "Juncus_Gerardii_Comp",
+                      "Other_Sp_Comp",
+                      "Unvegetated_Comp"),
+                    labels = c(
+                      "Spartina_Alterniflora_Comp" = "Smooth cordgrass (S. alterniflora)",
+                      "Spartina_Patens_Comp" = "Saltmeadow cordgrass (S. patens)",
+                      "Distichlis_Spicata_Comp" = "Saltgrass (D. spicata)",
+                      "Juncus_Gerardii_Comp" = "Black grass (J. gerardii)",
+                      "Other_Sp_Comp" = "Other species",
+                      "Unvegetated_Comp" = "Unvegetated")) +
+  scale_x_discrete(drop = FALSE) +
+  scale_y_continuous(
+    labels = function(x) paste0(x, "%"), 
+    expand = expansion(mult = c(0, 0.05))) +
+  facet_wrap(~Point_Type) +
+  labs(
+    x = "Year",
+    y = "Total Percent Composition (%)",
+    fill = "Vegetation/Cover Type", 
+    title = "Percent Vegetion Composition of Chapman's Landing 2012-2026") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```
+
+```{r}
+#| echo: false
+#| label: fig-VEGCOMP-TIME
+#| fig-cap: "Vegetative composition change at nests and random points across 10 monitoring seasons from 2012-2026. (Note: 2011 was excluded from this chart as vegetative monitoring practices were not standardized until 2012)"
+
+ggplot(CL_total_veg_comp, aes(x = Season, y = Total_Per_Comp, fill = Spp_Veg_Comp)) + 
+  geom_col(position = "stack", width = 0.75) +
+  scale_fill_manual(values = my_species_colors,
+                    breaks = c(
+                      "Spartina_Alterniflora_Comp",
+                      "Spartina_Patens_Comp",
+                      "Distichlis_Spicata_Comp",
+                      "Juncus_Gerardii_Comp",
+                      "Other_Sp_Comp",
+                      "Unvegetated_Comp"),
+                    labels = c(
+                      "Spartina_Alterniflora_Comp" = "Smooth cordgrass (S. alterniflora)",
+                      "Spartina_Patens_Comp" = "Saltmeadow cordgrass (S. patens)",
+                      "Distichlis_Spicata_Comp" = "Saltgrass (D. spicata)",
+                      "Juncus_Gerardii_Comp" = "Black grass (J. gerardii)",
+                      "Other_Sp_Comp" = "Other species",
+                      "Unvegetated_Comp" = "Unvegetated")) +
+  scale_x_discrete(drop = FALSE) +
+  scale_y_continuous(
+    labels = function(x) paste0(x, "%"), 
+    expand = expansion(mult = c(0, 0.05))) +
+  facet_wrap(~Point_Type) +
+  labs(
+    x = "Year",
+    y = "Total Percent Composition (%)",
+    fill = "Vegetation/Cover Type", 
+    title = "Percent Vegetion Composition of Chapman's Landing 2012-2026") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+#### *Constructing a PCA Displaying Vegetative Preferences*
+
+```{r}
+#| include: false
+#| message: false
+
+#Alicia cleaning <- Alicia Dixon helped me - she's the best
+CL_clean <- CL_veg_model |> 
+  dplyr::mutate(
+    MP1_Tallest  = as.numeric(MP1_Tallest),
+    MP2_Tallest  = as.numeric(MP2_Tallest),
+    MP3_Tallest  = as.numeric(MP3_Tallest),
+    MP4_Tallest  = as.numeric(MP4_Tallest),
+    Cent_Tallest = as.numeric(Cent_Tallest),
+    MP1_Avg = as.numeric(MP1_Avg),
+    MP2_Avg = as.numeric(MP2_Avg),
+    MP3_Avg = as.numeric(MP3_Avg),
+    MP4_Avg = as.numeric(MP4_Avg),
+    Cent_Avg = as.numeric(Cent_Avg),
+    MP1_Thatch = as.numeric(MP1_Thatch),
+    MP2_Thatch = as.numeric(MP2_Thatch),
+    MP3_Thatch = as.numeric(MP3_Thatch),
+    MP4_Thatch = as.numeric(MP4_Thatch),
+    Cent_Thatch = as.numeric(Cent_Thatch),
+    Point_Type = as.factor(unlist(Point_Type)))
+
+print(CL_clean)
+str(CL_clean)
+
+library(GGally)
+library(FactoMineR)
+library(factoextra)
+
+test_manova <- manova(
+  cbind(MP1_Avg, MP1_Tallest, MP1_Thatch, 
+                MP2_Avg, MP2_Tallest, MP2_Thatch, 
+                MP3_Avg, MP3_Tallest, MP3_Thatch, 
+                MP4_Avg, MP4_Tallest, MP4_Thatch, 
+                Cent_Avg, Cent_Tallest, Cent_Thatch) ~ Point_Type,
+  data = CL_clean)
+summary(test_manova)
+
+CL_clean_pca1 <- CL_clean %>%
+  dplyr::select(MP1_Avg, MP1_Tallest, MP1_Thatch, 
+                MP2_Avg, MP2_Tallest, MP2_Thatch, 
+                MP3_Avg, MP3_Tallest, MP3_Thatch, 
+                MP4_Avg, MP4_Tallest, MP4_Thatch, 
+                Cent_Avg, Cent_Tallest, Cent_Thatch)
+print(CL_clean_pca1)
+
+pca_nest_vs_rand <- PCA(CL_clean_pca1, graph = FALSE)
+
+fviz_eig(pca_nest_vs_rand, addlabels = TRUE)
+
+fviz_pca_biplot(pca_nest_vs_rand,
+                habillage = CL_clean$Point_Type,
+                addEllipses = TRUE,
+                ellipse.level = 0.95,
+                legend.title = "Point Type",
+                geom = "point") +
+  scale_fill_manual(values = natparks.pals("Saguaro", n = 4)) +
+  scale_color_manual(values = natparks.pals("Saguaro", n = 4)) 
+```
+
+```{r}
+#| echo: false
+#| label: fig-RANDVEG-NESTVEG
+#| fig-cap: "PCA Biplot showing vegetative characteristics at nests and random points in the marsh."
+
+fviz_pca_biplot(pca_nest_vs_rand,
+                habillage = CL_clean$Point_Type,
+                addEllipses = TRUE,
+                ellipse.level = 0.95,
+                legend.title = "Point Type",
+                geom = "point") +
+  scale_fill_manual(values = natparks.pals("Saguaro", n = 4)) +
+  scale_color_manual(values = natparks.pals("Saguaro", n = 4)) 
+
+```
+
+#### *Ultimate Nest Fate Over Time*
+
+```{r}
+#| include: false
+#| message: false
+
+#need nest fate data
+CL_nestfate_raw <- read_csv("C:/Users/Tara Mansfield/OneDrive/Documents/BIOL_806_2026/DataScience/Midterm&Final_Projects/CL_AllNestFates.csv")
+#view(CL_nestfate_raw)
+str(CL_nestfate_raw)
+
+#clean nest fate data
+CL_nestfate_clean <- CL_nestfate_raw %>%
+  mutate(across(where(is.character), ~ na_if(., "NOT REC"))) %>%
+  drop_na()
+
+fate_counts <-  CL_nestfate_clean %>%
+  count(Season, Ultimate_Nest_Fate)
+
+#plot nest fate over time
+ggplot(fate_counts, aes(x = factor(Season), y = n, color = Ultimate_Nest_Fate, group = Ultimate_Nest_Fate)) +
+  scale_color_manual(values = natparks.pals("DeathValley")) +
+  geom_line(alpha = 0.4, linewidth = 0.8) +
+  geom_point(size = 3.5) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed") +
+  labs(title = "Chapman's Landing Nest Fates from 2011-2026",
+       x = "Season",
+       y = "Number of Nests",
+       color = "Ultimate Nest Fate") +
+  theme_minimal()
+
+
+#need to change to stacked bar plot w/ proportions
+str(fate_counts)
+
+#get proportions
+CL_fate_prop <- fate_counts %>%
+  group_by(Season) %>%
+  mutate(Total_Nests = sum(n, na.rm = TRUE)) %>%
+  group_by(Ultimate_Nest_Fate) %>%
+  mutate(Total_Fate_Prop = (n / Total_Nests) * 100) %>%
+  ungroup() %>%
+  mutate(Season = as.factor(Season))
+view(CL_fate_prop) 
+
+#make color palette
+pal_DV <- natparks.pals("DeathValley")
+print(pal_DV)
+
+my_fate_colors <- c(
+  "FLEDGED" = pal_DV[3],
+  "FLOODED" = pal_DV[5],
+  "DEPREDATED" = pal_DV[1],
+  "FAIL UNKNOWN" = pal_DV[2],
+  "INACTIVE" = pal_DV[4],
+  "UNKNOWN" = pal_DV[6],
+  "UNKNOWN IF FLEDGED OR FAILED" = pal_DV[7])
+
+#plot bar chart
+ggplot(CL_fate_prop, aes(x = Season, y = Total_Fate_Prop, fill = Ultimate_Nest_Fate)) + 
+  geom_col(position = "stack", width = 0.75) +
+  scale_fill_manual(values = my_fate_colors,
+                    breaks = c(
+                      "FLEDGED", "FLOODED", "DEPREDATED", "FAIL UNKNOWN",
+                      "INACTIVE", "UNKNOWN", "UNKNOWN IF FLEDGED OR FAILED"),
+                    labels = c(
+                      "FLEDGED" = "Fledged", "FLOODED" = "Flooded", 
+                      "DEPREDATED" = "Depredated", "FAIL UNKNOWN" = "Fail unknown",
+                      "INACTIVE" = "Inactive","UNKNOWN" = "Unknown",
+                      "UNKNOWN IF FLEDGED OR FAILED" = "Unknown if fledged or failed")) +
+  scale_y_continuous(labels = function(x) paste0(x, "%"), 
+                     expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Year", y = "Percent Nest Fate (%)", fill = "Ultimate Nest Fate", 
+    title = "Nest Fate at Chapman's Landing from 2011-2026") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+```{r}
+#| echo: false
+#| label: fig-NESTFATE-TIME
+#| fig-cap: "Percentage of ultimate nest fates from 11 monitoring seasons from 2011 to 2026."
+
+ggplot(CL_fate_prop, aes(x = Season, y = Total_Fate_Prop, fill = Ultimate_Nest_Fate)) + 
+  geom_col(position = "stack", width = 0.75) +
+  scale_fill_manual(values = my_fate_colors,
+                    breaks = c(
+                      "FLEDGED", "FLOODED", "DEPREDATED", "FAIL UNKNOWN",
+                      "INACTIVE", "UNKNOWN", "UNKNOWN IF FLEDGED OR FAILED"),
+                    labels = c(
+                      "FLEDGED" = "Fledged", "FLOODED" = "Flooded", 
+                      "DEPREDATED" = "Depredated", "FAIL UNKNOWN" = "Fail unknown",
+                      "INACTIVE" = "Inactive","UNKNOWN" = "Unknown",
+                      "UNKNOWN IF FLEDGED OR FAILED" = "Unknown if fledged or failed")) +
+  scale_y_continuous(labels = function(x) paste0(x, "%"), 
+                     expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Year", y = "Percent Nest Fate (%)", fill = "Ultimate Nest Fate", 
+       title = "Nest Fate at Chapman's Landing from 2011-2026") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```
+
+#### *Constructing a PCA Linking Ultimate Nest Fate to Vegetative Characteristics*
+
+```{r}
+#| include: false
+#| message: false
+
+#need to separate rand from nests
+CL_nest_veg <- CL_veg %>%
+  filter(Point_Type == "Nest") %>%
+  dplyr::select(Veg_Point_Id, 
+                Dist_Lip_To_Ground, Dist_Bottom_To_Ground,
+                MP1_Tallest, MP1_Thatch, 
+                MP2_Tallest, MP2_Thatch, 
+                MP3_Tallest, MP3_Thatch, 
+                MP4_Tallest, MP4_Thatch, 
+                Cent_Tallest, Cent_Thatch) %>%
+  mutate(across(where(is.character), ~ na_if(., "NOT REC"))) %>%
+  mutate(across(where(is.integer), ~ na_if(., "NOT REC")))
+print(CL_nest_veg)
+str(CL_nest_veg)
+
+#need to join fate and veg datasets
+CL_nest_veg_fate <- left_join(CL_nest_veg, CL_nestfate_clean,
+                           join_by("Veg_Point_Id" == "SHARP_Nest")) %>%
+  drop_na()
+str(CL_nest_veg_fate)
+
+#need to get rid of all the "unknowns" <- don't care ab them
+CL_nest_veg_fate <- CL_nest_veg_fate %>%
+  filter(!Ultimate_Nest_Fate %in% c("INACTIVE", "UNKNOWN", "UNKNOWN IF FLEDGED OR FAILED"))
+str(CL_nest_veg_fate)
+
+#need to prep for manova by converting from characters
+CL_clean2 <- CL_nest_veg_fate %>%
+  dplyr::mutate(
+    Dist_Lip_To_Ground = as.numeric(Dist_Lip_To_Ground),
+    Dist_Bottom_To_Ground = as.numeric(Dist_Bottom_To_Ground),
+    MP1_Tallest  = as.numeric(MP1_Tallest),
+    MP2_Tallest  = as.numeric(MP2_Tallest),
+    MP3_Tallest  = as.numeric(MP3_Tallest),
+    MP4_Tallest  = as.numeric(MP4_Tallest),
+    Cent_Tallest = as.numeric(Cent_Tallest),
+    MP1_Thatch = as.numeric(MP1_Thatch),
+    MP2_Thatch = as.numeric(MP2_Thatch),
+    MP3_Thatch = as.numeric(MP3_Thatch),
+    MP4_Thatch = as.numeric(MP4_Thatch),
+    Cent_Thatch = as.numeric(Cent_Thatch),
+    Ultimate_Nest_Fate = as.factor(unlist(Ultimate_Nest_Fate)))
+str(CL_clean2)
+
+nest_fate_veg_manova <- manova(
+  cbind(Dist_Lip_To_Ground, Dist_Bottom_To_Ground,
+        MP1_Tallest, MP1_Thatch, 
+        MP2_Tallest, MP2_Thatch, 
+        MP3_Tallest, MP3_Thatch, 
+        MP4_Tallest, MP4_Thatch, 
+        Cent_Tallest, Cent_Thatch) ~ Ultimate_Nest_Fate,
+  data = CL_clean2)
+summary(nest_fate_veg_manova)
+
+CL_clean_pca2 <- CL_clean2 %>%
+  dplyr::select(Dist_Lip_To_Ground, Dist_Bottom_To_Ground,
+                MP1_Tallest, MP1_Thatch, 
+                MP2_Tallest, MP2_Thatch, 
+                MP3_Tallest, MP3_Thatch, 
+                MP4_Tallest, MP4_Thatch, 
+                Cent_Tallest, Cent_Thatch)
+print(CL_clean_pca2)
+str(CL_clean2)
+
+pca_fate_vs_veg <- PCA(CL_clean_pca2, graph = FALSE)
+summary(pca_fate_vs_veg)
+
+fviz_eig(pca_fate_vs_veg, addlabels = TRUE)
+
+fviz_pca_biplot(pca_fate_vs_veg,
+                habillage = CL_clean2$Ultimate_Nest_Fate,
+                addEllipses = TRUE,
+                ellipse.level = 0.95,
+                legend.title = "Ultimate Nest Fate",
+                geom = "point") +
+  scale_color_manual(values = natparks.pals("Yellowstone")) +
+  scale_fill_manual(values = natparks.pals("Yellowstone"))
+```
+
+```{r}
+#| echo: false
+#| label: fig-NESTFATE-VS-VEG
+#| fig-cap: "PCA Biplot showing ultimate nest fate versus vegetative characteristics. (Note: UNKNOWN, INACTIVE, and UNKNOWN IF FLEDGE OR FAIL were excluded from this analysis)"
+
+fviz_pca_biplot(pca_fate_vs_veg,
+                habillage = CL_clean2$Ultimate_Nest_Fate,
+                addEllipses = TRUE,
+                ellipse.level = 0.95,
+                legend.title = "Ultimate Nest Fate",
+                geom = "point") +
+  scale_color_manual(values = natparks.pals("Yellowstone")) +
+  scale_fill_manual(values = natparks.pals("Yellowstone"))
+
+```
+
+### ***Discussion***
+
+Long-term monitoring at Chapman’s Landing (2011–2026) reveals a clear decoupling between microhabitat nest-site selection and ultimate reproductive successin saltmarsh sparrows. Across all years, nesting females demonstrated consistent, non-random habitat selection at both the community and structural levels (@fig-NESTMAP).
+
+Compared to random locations across the marsh, nest sites were heavily dominated by *Spartina patens* and *S. alterniflora*, largely excluding secondary cover types such as *Distichlis spicata*, *Juncus gerardii*, and unvegetated patches (@fig-VEGCOMP-TIME). Structurally, @fig-RANDVEG-NESTVEG shows that vegetation height (Dim1, 50.6%) and thatch depth (Dim2, 17.9%) vary nearly independently across the marsh, and that nests occupy a substantially narrower structural niche than random points. Nests appear tightly constrained to moderate vegetation heights, avoiding the extremely short and tall, while shifting toward deeper thatch layers. A finding consistent with existing literature (@ruskin2017)
+
+Despite these microhabitat preferences, fine-scale vegetation structure did not predict ultimate nest fate. In @fig-NESTFATE-VS-VEG, Dim1 (31.9%) reflects overall vegetation height while Dim2 (15.8%) separates thatch depth from vegetation height and overall nest height above the ground. Confidence ellipses for all four nest fates overlap heavily around the origin, indicating that all nests share largely overlapping microhabitat structure. While fledged nests remain tightly centered around moderate vegetation and thatch values, flooded nests shift slightly toward deeper thatch and lower nest-lip heights. Instead, temporal patterns in nest fate (2011–2026) suggest an alternative theory. @fig-NESTFATE-TIME shows that while fledge rates remained relatively high in most active seasons, sharp declines in reproductive output coincided with episodic flooding spikes, notably in 2013, 2021, and 2026. A finding consistent with existing literature (@ruskin2015).
+
+### *Conclusion*
+
+Saltmarsh sparrows at Chapman’s Landing consistently identify and select optimal cordgrass-thatch microhabitats, meaning local vegetation structure is not a limiting factor for nest success. Rather, annual reproductive output is primarily governed potentially by landscape-scale tidal and storm-driven flooding. These variables not specifically measured in this dataset or included in this analysis and should be considered further in future studies on saltmarsh sparrow nesting requirements. Conservation and marsh management efforts should therefore prioritize maintaining high-marsh elevation and restoring natural tidal hydrology over manipulating local plant structure alone.
+
+### *References*
